@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101323">
+  <title>DOCUMIND AI — Analizador inteligente</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.js"></script>
+</head>
+
+<body>
+  <div class="app">
+
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo"><i data-lucide="brain-circuit"></i></div>
+        <div>
+          <strong>DOCUMIND<span> AI</span></strong>
+          <small>DOCUMENT INTELLIGENCE</small>
+        </div>
+      </div>
+
+      <div class="workspace-label">ESPACIO DE TRABAJO</div>
+
+      <nav class="navigation">
+        <button class="nav-link active" data-view="home">
+          <i data-lucide="layout-dashboard"></i><span>Panel principal</span>
+        </button>
+        <button class="nav-link" data-view="analyzer">
+          <i data-lucide="scan-text"></i><span>Analizar documento</span>
+        </button>
+        <button class="nav-link" data-view="chat">
+          <i data-lucide="messages-square"></i><span>Chat documental</span>
+        </button>
+        <button class="nav-link" data-view="quiz">
+          <i data-lucide="graduation-cap"></i><span>Reto de aprendizaje</span>
+        </button>
+        <button class="nav-link" data-view="compare">
+          <i data-lucide="git-compare-arrows"></i><span>Comparar documentos</span>
+        </button>
+      </nav>
+
+      <div class="workspace-label">GESTIÓN</div>
+
+      <nav class="navigation">
+        <button class="nav-link" data-view="library">
+          <i data-lucide="library"></i><span>Biblioteca</span>
+        </button>
+        <button class="nav-link" data-view="history">
+          <i data-lucide="history"></i><span>Historial</span>
+        </button>
+        <button class="nav-link" data-view="settings">
+          <i data-lucide="settings"></i><span>Configuración</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <div class="storage-card">
+          <div class="storage-heading">
+            <span>Almacenamiento</span>
+            <i data-lucide="database"></i>
+          </div>
+          <div class="storage-track"><div id="storageBar"></div></div>
+          <small id="storageText">0 documentos guardados</small>
+        </div>
+        <div class="sidebar-version">
+          <span class="online-dot"></span>
+          Motor local activo
+          <span>v3.0</span>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-button mobile-menu" id="menuBtn" aria-label="Abrir menú">
+          <i data-lucide="menu"></i>
+        </button>
+        <div class="breadcrumb">
+          <span>DOCUMIND AI</span><i data-lucide="chevron-right"></i>
+          <strong id="currentPage">Panel principal</strong>
+        </div>
+        <div class="topbar-actions">
+          <span class="system-status"><span class="online-dot"></span> Sistema operativo</span>
+          <button class="icon-button" id="themeBtn" title="Cambiar tema">
+            <i data-lucide="sun-moon"></i>
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+
+        <!-- INICIO -->
+        <section class="view active" id="view-home">
+          <div class="hero">
+            <div class="hero-content">
+              <div class="eyebrow"><span class="eyebrow-dot"></span> INTELIGENCIA DOCUMENTAL</div>
+              <h1>Comprende tus documentos.<br><span>Descubre lo importante.</span></h1>
+              <p>Analiza archivos, identifica información relevante y consulta su contenido desde un solo espacio de trabajo.</p>
+              <button class="primary-button" data-go="analyzer">
+                <i data-lucide="plus"></i> Analizar documento
+              </button>
+            </div>
+            <div class="hero-art">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="hero-core"><i data-lucide="brain-circuit"></i></div>
+              <div class="floating-chip chip-one"><i data-lucide="file-text"></i> PDF / TXT</div>
+              <div class="floating-chip chip-two"><i data-lucide="sparkles"></i> Análisis IA</div>
+              <div class="floating-chip chip-three"><i data-lucide="search"></i> Búsqueda</div>
+            </div>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <div class="stat-icon purple"><i data-lucide="files"></i></div>
+              <div><span>Documentos analizados</span><strong id="statDocs">0</strong><small>En tu biblioteca</small></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon blue"><i data-lucide="message-circle"></i></div>
+              <div><span>Consultas realizadas</span><strong id="statQuestions">0</strong><small>Preguntas al asistente</small></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-icon green"><i data-lucide="brain"></i></div>
+              <div><span>Retos completados</span><strong id="statQuizzes">0</strong><small>Sesiones de aprendizaje</small></div>
+            </article>
+          </div>
+
+          <div class="section-heading">
+            <div><span class="eyebrow">ACCESO RÁPIDO</span><h2>Herramientas inteligentes</h2></div>
+          </div>
+
+          <div class="tools-grid">
+            <button class="tool-card" data-go="analyzer">
+              <div class="tool-icon purple"><i data-lucide="scan-text"></i></div>
+              <strong>Analizador</strong><p>Extrae y procesa el contenido de tus archivos.</p>
+              <span>Explorar herramienta <i data-lucide="arrow-up-right"></i></span>
+            </button>
+            <button class="tool-card" data-go="chat">
+              <div class="tool-icon blue"><i data-lucide="messages-square"></i></div>
+              <strong>Chat documental</strong><p>Realiza preguntas sobre tus documentos.</p>
+              <span>Explorar herramienta <i data-lucide="arrow-up-right"></i></span>
+            </button>
+            <button class="tool-card" data-go="quiz">
+              <div class="tool-icon green"><i data-lucide="graduation-cap"></i></div>
+              <strong>Aprendizaje</strong><p>Comprueba lo que has comprendido.</p>
+              <span>Explorar herramienta <i data-lucide="arrow-up-right"></i></span>
+            </button>
+            <button class="tool-card" data-go="compare">
+              <div class="tool-icon orange"><i data-lucide="git-compare"></i></div>
+              <strong>Comparador</strong><p>Encuentra similitudes entre documentos.</p>
+              <span>Explorar herramienta <i data-lucide="arrow-up-right"></i></span>
+            </button>
+          </div>
+
+          <div class="section-heading">
+            <div><span class="eyebrow">ACTIVIDAD RECIENTE</span><h2>Últimos documentos</h2></div>
+            <button class="text-button" data-go="library">Ver biblioteca <i data-lucide="arrow-right"></i></button>
+          </div>
+          <div class="recent-list panel" id="recentDocs">
+            <div class="empty-message">Todavía no has analizado documentos.</div>
+          </div>
+        </section>
+
+        <!-- ANALIZADOR -->
+        <section class="view" id="view-analyzer">
+          <div class="page-heading">
+            <div><span class="eyebrow">PROCESAMIENTO INTELIGENTE</span><h1>Analizador documental</h1>
+              <p>Sube un archivo para extraer, organizar y comprender su contenido.</p></div>
+          </div>
+
+          <div class="analyzer-layout">
+            <div class="analyzer-main">
+              <div class="panel upload-panel">
+                <div class="panel-heading"><div><h2>Seleccionar documento</h2><p>Formatos compatibles: PDF y TXT.</p></div><span class="step-number">01</span></div>
+
+                <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Seleccionar archivo">
+                  <input type="file" id="fileInput" accept=".pdf,.txt,application/pdf,text/plain" hidden>
+                  <div class="upload-icon"><i data-lucide="cloud-upload"></i></div>
+                  <h3>Arrastra tu documento aquí</h3>
+                  <p>o selecciona un archivo desde tu equipo</p>
+                  <button type="button" class="secondary-button" id="browseBtn">Seleccionar archivo</button>
+                  <small>PDF o TXT · Máximo recomendado: 20 MB</small>
+                </div>
+
+                <div class="selected-file hidden" id="selectedFile">
+                  <div class="file-icon"><i data-lucide="file-text"></i></div>
+                  <div class="file-info"><strong id="fileName">documento.pdf</strong><span id="fileSize">0 KB</span></div>
+                  <button class="icon-button" id="removeFileBtn" title="Quitar archivo"><i data-lucide="x"></i></button>
+                </div>
+
+                <div class="analysis-options">
+                  <div><strong>Profundidad del análisis</strong><span>Controla la cantidad de información del resumen.</span></div>
+                  <select id="summaryLevel">
+                    <option value="short">Breve</option>
+                    <option value="medium" selected>Equilibrado</option>
+                    <option value="detailed">Detallado</option>
+                  </select>
+                </div>
+                <button class="primary-button full-button" id="analyzeBtn" disabled>
+                  <i data-lucide="sparkles"></i> Iniciar análisis
+                </button>
+                <div class="progress-area hidden" id="progressContainer">
+                  <div class="progress-label"><span id="progressText">Procesando documento...</span><strong id="progressPercent">0%</strong></div>
+                  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+                </div>
+              </div>
+
+              <div class="results-section hidden" id="resultsContainer">
+                <div class="results-title"><div><span class="eyebrow">INFORME GENERADO</span><h2>Resultados del análisis</h2></div>
+                  <button class="secondary-button" id="exportReportBtn"><i data-lucide="download"></i> Exportar informe</button>
+                </div>
+
+                <div class="result-metrics" id="resultMetrics"></div>
+
+                <div class="panel result-panel">
+                  <div class="result-heading"><div class="result-icon purple"><i data-lucide="file-check-2"></i></div><div><h3>Resumen inteligente</h3><p>Ideas centrales del documento</p></div></div>
+                  <div class="summary-content" id="summaryContent"></div>
+                </div>
+
+                <div class="panel result-panel">
+                  <div class="result-heading"><div class="result-icon blue"><i data-lucide="tags"></i></div><div><h3>Palabras clave</h3><p>Conceptos con mayor relevancia</p></div></div>
+                  <div class="keyword-list" id="keywordList"></div>
+                </div>
+
+                <div class="panel result-panel">
+                  <div class="result-heading"><div class="result-icon green"><i data-lucide="list-checks"></i></div><div><h3>Ideas principales</h3><p>Fragmentos destacados del contenido</p></div></div>
+                  <div class="ideas-list" id="ideasList"></div>
+                </div>
+
+                <div class="panel result-panel">
+                  <div class="result-heading"><div class="result-icon orange"><i data-lucide="scan-search"></i></div><div><h3>Información detectada</h3><p>Datos y elementos identificados</p></div></div>
+                  <div class="entity-grid" id="entityList"></div>
+                </div>
+              </div>
+            </div>
+
+            <aside class="analyzer-aside">
+              <div class="panel process-card">
+                <span class="eyebrow">FLUJO DE TRABAJO</span><h3>¿Cómo funciona?</h3>
+                <div class="process-step"><span>01</span><div><strong>Extracción</strong><p>Obtención del texto del archivo.</p></div></div>
+                <div class="process-step"><span>02</span><div><strong>Procesamiento</strong><p>Limpieza y análisis lingüístico.</p></div></div>
+                <div class="process-step"><span>03</span><div><strong>Comprensión</strong><p>Identificación de ideas relevantes.</p></div></div>
+                <div class="process-step"><span>04</span><div><strong>Resultados</strong><p>Generación del informe.</p></div></div>
+              </div>
+              <div class="panel privacy-card"><i data-lucide="shield-check"></i><h3>Privacidad local</h3><p>El contenido se procesa en tu navegador. Los documentos guardados permanecen en el almacenamiento local de este equipo.</p></div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- CHAT -->
+        <section class="view" id="view-chat">
+          <div class="page-heading"><div><span class="eyebrow">CONSULTA DOCUMENTAL</span><h1>Chat con documentos</h1><p>Pregunta y recupera información del documento analizado.</p></div></div>
+          <div class="chat-layout panel">
+            <aside class="chat-sidebar">
+              <strong>Documento activo</strong>
+              <div id="chatDocument" class="chat-document"><i data-lucide="file-text"></i><span>No hay documento seleccionado</span></div>
+              <div class="chat-suggestions-title">PREGUNTAS SUGERIDAS</div>
+              <button class="prompt-button" data-prompt="¿Cuál es el tema principal del documento?">¿Cuál es el tema principal?</button>
+              <button class="prompt-button" data-prompt="¿Cuáles son las ideas más importantes?">¿Cuáles son las ideas importantes?</button>
+              <button class="prompt-button" data-prompt="¿Qué conclusiones presenta el documento?">¿Qué conclusiones presenta?</button>
+              <button class="prompt-button" data-prompt="Haz un resumen del documento.">Haz un resumen.</button>
+            </aside>
+            <div class="chat-main">
+              <div class="chat-header"><div><strong>Asistente documental</strong><span><span class="online-dot"></span> Recuperación local activa</span></div>
+                <button class="icon-button" id="clearChatBtn" title="Limpiar conversación"><i data-lucide="trash-2"></i></button>
+              </div>
+              <div class="chat-messages" id="chatMessages"><div class="chat-welcome"><div class="chat-welcome-icon"><i data-lucide="bot"></i></div><h2>¿Qué deseas saber?</h2><p>Selecciona un documento analizado y realiza una pregunta.</p></div></div>
+              <form class="chat-input-area" id="chatForm">
+                <div class="chat-input-wrapper"><textarea id="chatInput" rows="1" placeholder="Escribe tu pregunta sobre el documento..." required></textarea><button class="send-button" type="submit"><i data-lucide="arrow-up"></i></button></div>
+                <small>Las respuestas se basan en el contenido recuperado del documento, no en conocimiento externo.</small>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- QUIZ -->
+        <section class="view" id="view-quiz">
+          <div class="page-heading"><div><span class="eyebrow">APRENDIZAJE ACTIVO</span><h1>Reto de aprendizaje</h1><p>Evalúa tu comprensión con preguntas basadas en tus documentos.</p></div></div>
+          <div class="quiz-container panel">
+            <div id="quizIntro" class="quiz-intro">
+              <div class="quiz-hero-icon"><i data-lucide="brain-circuit"></i></div>
+              <h2>Pon a prueba tus conocimientos</h2><p>El cuestionario se genera a partir del documento seleccionado.</p>
+              <div class="quiz-settings">
+                <label>Nivel de dificultad<select id="quizDifficulty"><option value="easy">Fácil</option><option value="medium" selected>Intermedio</option><option value="hard">Difícil</option></select></label>
+                <label>Número de preguntas<select id="quizCount"><option value="5">5 preguntas</option><option value="10" selected>10 preguntas</option></select></label>
+              </div>
+              <button class="primary-button" id="startQuizBtn"><i data-lucide="play"></i> Comenzar reto</button>
+              <p class="quiz-hint" id="quizHint">Primero analiza un documento.</p>
+            </div>
+            <div id="quizGame" class="quiz-game hidden">
+              <div class="quiz-progress-header"><span id="quizProgressLabel">Pregunta 1</span><strong id="quizScoreLabel">0 puntos</strong></div>
+              <div class="progress-track"><div class="progress-fill" id="quizProgressFill"></div></div>
+              <div class="quiz-question-area"><span class="question-tag">PREGUNTA</span><h2 id="quizQuestion"></h2><div class="quiz-options" id="quizOptions"></div><div id="quizFeedback" class="quiz-feedback hidden"></div><button class="primary-button hidden" id="nextQuestionBtn">Siguiente pregunta <i data-lucide="arrow-right"></i></button></div>
+            </div>
+            <div id="quizResults" class="quiz-results hidden"><div class="quiz-result-icon"><i data-lucide="trophy"></i></div><h2>¡Reto completado!</h2><p>Este es el resultado de tu sesión.</p><div class="quiz-final-score" id="quizFinalScore">0%</div><div id="quizResultMessage"></div><button class="primary-button" id="retryQuizBtn"><i data-lucide="refresh-cw"></i> Intentar nuevamente</button></div>
+          </div>
+        </section>
+
+        <!-- COMPARAR -->
+        <section class="view" id="view-compare">
+          <div class="page-heading"><div><span class="eyebrow">ANÁLISIS COMPARATIVO</span><h1>Comparar documentos</h1><p>Identifica coincidencias y diferencias entre dos documentos.</p></div></div>
+          <div class="compare-grid">
+            <div class="panel compare-card"><span class="compare-number">01</span><h2>Documento A</h2><select id="compareA"><option value="">Selecciona un documento</option></select></div>
+            <div class="panel compare-card"><span class="compare-number second">02</span><h2>Documento B</h2><select id="compareB"><option value="">Selecciona un documento</option></select></div>
+          </div>
+          <button class="primary-button" id="compareBtn"><i data-lucide="git-compare"></i> Comparar documentos</button>
+          <div id="compareResults" class="panel compare-results hidden"></div>
+          <div id="compareEmpty" class="empty-state panel"><i data-lucide="files"></i><strong>Necesitas dos documentos</strong><p>Analiza al menos dos archivos para compararlos.</p><button class="secondary-button" data-go="analyzer">Analizar documento</button></div>
+        </section>
+
+        <!-- BIBLIOTECA -->
+        <section class="view" id="view-library">
+          <div class="page-heading"><div><span class="eyebrow">CENTRO DE CONOCIMIENTO</span><h1>Mis documentos</h1><p>Consulta y administra tus documentos almacenados.</p></div><button class="primary-button" data-go="analyzer"><i data-lucide="plus"></i> Agregar documento</button></div>
+          <div class="library-toolbar"><input type="search" id="librarySearch" placeholder="Buscar documentos..."><select id="libraryFilter"><option value="all">Todos los formatos</option><option value="pdf">PDF</option><option value="txt">TXT</option></select></div>
+          <div class="library-grid" id="libraryGrid"></div>
+        </section>
+
+        <!-- HISTORIAL -->
+        <section class="view" id="view-history">
+          <div class="page-heading"><div><span class="eyebrow">REGISTRO DE ACTIVIDAD</span><h1>Historial</h1><p>Revisa los archivos que has procesado.</p></div><button class="secondary-button" id="exportHistoryBtn"><i data-lucide="download"></i> Exportar historial</button></div>
+          <div class="panel history-panel"><div class="history-toolbar"><input type="search" id="historySearch" placeholder="Buscar documentos..."><span id="historyCount">0 documentos</span></div>
+            <div class="history-table-wrapper"><table><thead><tr><th>DOCUMENTO</th><th>PALABRAS</th><th>FECHA</th><th>ACCIONES</th></tr></thead><tbody id="historyTable"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- CONFIGURACIÓN -->
+        <section class="view" id="view-settings">
+          <div class="page-heading"><div><span class="eyebrow">PERSONALIZACIÓN</span><h1>Configuración</h1><p>Administra las preferencias de DOCUMIND AI.</p></div></div>
+          <div class="settings-layout">
+            <div class="panel settings-panel"><div class="settings-section-heading"><i data-lucide="palette"></i><div><h2>Apariencia</h2><p>Personaliza el entorno de trabajo.</p></div></div>
+              <div class="settings-row"><div><strong>Tema visual</strong><span>Selecciona el tema de la interfaz.</span></div><select id="themeSelect"><option value="dark">Oscuro</option><option value="light">Claro</option></select></div>
+            </div>
+            <div class="panel settings-panel"><div class="settings-section-heading"><i data-lucide="database"></i><div><h2>Almacenamiento</h2><p>Datos guardados en este navegador.</p></div></div><p id="storageInfo">Calculando almacenamiento...</p></div>
+            <div class="panel settings-panel danger-panel"><div class="settings-section-heading"><i data-lucide="shield-alert"></i><div><h2>Administración de datos</h2><p>Elimina los datos almacenados localmente.</p></div></div><button class="danger-button" id="clearDataBtn"><i data-lucide="trash-2"></i> Eliminar todos los datos</button></div>
+          </div>
+        </section>
+
+      </div>
+    </main>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal"><div class="modal-icon"><i data-lucide="alert-triangle"></i></div><h2>¿Eliminar todos los datos?</h2><p>Se borrarán los documentos, estadísticas y conversaciones guardadas en este navegador.</p><div class="modal-actions"><button class="secondary-button" id="cancelClear">Cancelar</button><button class="danger-button" id="confirmClear">Sí, eliminar</button></div></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
